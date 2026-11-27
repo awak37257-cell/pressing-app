@@ -11,283 +11,226 @@
     <title>Connexion — {{ config('app.name', 'PressManager') }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <style>
-        @keyframes rise       { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeScale  { from { opacity: 0; transform: scale(0.96); }    to { opacity: 1; transform: scale(1); } }
-        @keyframes float      { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-        @keyframes pulseRing  { 0% { transform: scale(1); opacity: 0.5; } 70% { transform: scale(1.8); opacity: 0; } 100% { transform: scale(1.8); opacity: 0; } }
-        @keyframes shimmer    { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-        @keyframes orbit      { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-        .rise       { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
-        .rise-2     { animation-delay: .1s; }
-        .rise-3     { animation-delay: .2s; }
-        .rise-4     { animation-delay: .3s; }
-        .fade-scale { animation: fadeScale .5s cubic-bezier(.2,.7,.2,1) both; }
-        .float      { animation: float 8s ease-in-out infinite; }
-        .float-2    { animation: float 10s ease-in-out infinite; animation-delay: 2s; }
-
-        .ring-pulse::before {
-            content: ''; position: absolute; inset: 0; border-radius: 9999px;
-            background: currentColor; animation: pulseRing 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-
-        .btn-shine { position: relative; overflow: hidden; }
-        .btn-shine::after {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
-            background-size: 200% 100%;
-            animation: shimmer 3s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        .input-focus:focus-within span.left-icon { color: #f59e0b; transform: scale(1.05); }
-        .input-focus span.left-icon { transition: all .25s ease; }
-
-        /* Champ invalide */
-        .field-error input { border-color: #f43f5e !important; }
-
-        @media (prefers-reduced-motion: reduce) {
-            .rise, .fade-scale, .float, .btn-shine::after, .ring-pulse::before { animation: none !important; }
-        }
-    </style>
 </head>
-<body class="h-full bg-white antialiased text-slate-800">
+<body class="h-full bg-slate-50 antialiased text-slate-800">
 
-<div class="min-h-full grid lg:grid-cols-2">
+<div class="min-h-full grid lg:grid-cols-12">
 
-    {{-- ═══════════════════════════════════════════════════════════════
-         PANNEAU DE MARQUE (desktop)
-         ═══════════════════════════════════════════════════════════════ --}}
-    <aside class="relative hidden lg:flex flex-col justify-between overflow-hidden p-12 xl:p-16 text-white"
-           style="background: linear-gradient(135deg, #0a0f1e 0%, #1e293b 45%, #7c2d12 120%);">
-
-        {{-- Décors de fond --}}
-        <div aria-hidden="true" class="float absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-amber-500/25 blur-3xl"></div>
-        <div aria-hidden="true" class="float-2 absolute -bottom-32 -right-20 w-[32rem] h-[32rem] rounded-full bg-orange-500/20 blur-3xl"></div>
-        <div aria-hidden="true" class="absolute inset-0 opacity-[0.06]"
-             style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 24px 24px;"></div>
-        <div aria-hidden="true" class="absolute inset-0 opacity-[0.03]"
-             style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 80px 80px;"></div>
-
-        {{-- Logo --}}
-        <div class="relative flex items-center gap-3 rise">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/40 ring-1 ring-white/20">
-                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
-                </svg>
+    {{-- PANNEAU LATÉRAL GAUCHE --}}
+    <aside class="relative hidden lg:flex lg:col-span-5 xl:col-span-4 flex-col justify-between bg-slate-950 p-10 xl:p-12 text-white border-r border-slate-800">
+        {{-- En-tête / Logo --}}
+        <div>
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-900/30">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-base font-bold tracking-tight text-white block">{{ config('app.name', 'PressManager') }}</span>
+                    <span class="text-[11px] text-slate-400 font-medium">Gestion de pressing</span>
+                </div>
             </div>
-            <span class="text-xl font-extrabold tracking-tight">{{ config('app.name', 'PressManager') }}</span>
-        </div>
 
-        {{-- Contenu central --}}
-        <div class="relative max-w-md rise rise-2">
-            <span class="inline-flex items-center gap-2 text-[10px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-3 py-1.5 rounded-full tracking-wider uppercase mb-6">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 ring-pulse relative"></span>
-                Solution pressing · Côte d'Ivoire
-            </span>
+            <div class="mt-16">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-400 bg-blue-950/60 border border-blue-800/60 px-2.5 py-1 rounded-md tracking-wider uppercase mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    Gestion professionnelle
+                </span>
+                <h2 class="text-2xl xl:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                    Pilotez votre pressing avec précision et clarté.
+                </h2>
+                <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+                    Dépôts de vêtements, traçabilité de nettoyage, encaissements multi-modes (Espèces, Wave, Orange Money) et arrêté de caisse quotidien.
+                </p>
 
-            <h2 class="text-4xl xl:text-5xl font-extrabold leading-[1.1] tracking-tight">
-                Pilotez votre pressing<br>
-                <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">en toute sérénité.</span>
-            </h2>
-            <p class="mt-5 text-slate-300 leading-relaxed text-[15px]">
-                Dépôts, paiements, stocks et rapports réunis dans un seul outil, pensé pour les pressings ivoiriens.
-            </p>
-
-            <ul class="mt-10 space-y-5">
-                @foreach ([
-                    ['Dépôts et tickets', 'Suivez chaque vêtement, du dépôt jusqu’au retrait.', 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'],
-                    ['Caisse et Mobile Money', 'Espèces, Orange Money, MTN Money et Wave.', 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
-                    ['Stocks et achats', 'Alertes de rupture et prix d’achat moyen automatiques.', 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'],
-                ] as [$titre, $texte, $icone])
-                    <li class="flex items-start gap-4 group">
-                        <span class="shrink-0 w-10 h-10 rounded-xl bg-white/[0.08] ring-1 ring-white/15 flex items-center justify-center backdrop-blur-sm group-hover:bg-amber-500/20 group-hover:ring-amber-400/40 transition-all duration-300">
-                            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icone }}"/></svg>
-                        </span>
-                        <div>
-                            <p class="font-semibold text-white">{{ $titre }}</p>
-                            <p class="text-sm text-slate-400 leading-relaxed">{{ $texte }}</p>
+                <div class="mt-8 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 mt-0.5 text-blue-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
                         </div>
-                    </li>
-                @endforeach
-            </ul>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-200">Arrêté de caisse & Billetage</p>
+                            <p class="text-[11px] text-slate-400">Vérification physique quotidienne et calcul d'écart instantané.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0 mt-0.5 text-blue-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-200">Suivi atelier en temps réel</p>
+                            <p class="text-[11px] text-slate-400">Du dépôt au retrait, notifications WhatsApp et tickets imprimables.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        {{-- Footer --}}
-        <div class="relative flex items-center justify-between text-xs text-slate-500 rise rise-3">
-            <p>&copy; {{ date('Y') }} {{ config('app.name', 'PressManager') }} · Côte d'Ivoire</p>
+        {{-- Bas de page panneau --}}
+        <div class="pt-6 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
+            <span>&copy; {{ date('Y') }} PressManager</span>
             <div class="flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span class="text-emerald-400/80 font-medium">Serveur opérationnel</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span class="text-slate-400 text-[11px]">Système actif</span>
             </div>
         </div>
     </aside>
 
-    {{-- ═══════════════════════════════════════════════════════════════
-         FORMULAIRE
-         ═══════════════════════════════════════════════════════════════ --}}
-    <main class="relative flex items-center justify-center px-6 py-12 sm:px-10 bg-slate-50 lg:bg-white overflow-hidden">
+    {{-- PANNEAU FORMULAIRE DE CONNEXION --}}
+    <main class="lg:col-span-7 xl:col-span-8 flex items-center justify-center p-6 sm:p-12 lg:p-16">
+        <div class="w-full max-w-sm">
 
-        {{-- Décor subtil côté formulaire --}}
-        <div aria-hidden="true" class="absolute top-0 right-0 w-72 h-72 rounded-full bg-amber-100/50 blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-        <div aria-hidden="true" class="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-slate-100 blur-3xl translate-y-1/2 -translate-x-1/2"></div>
-
-        <div class="relative w-full max-w-sm">
-
-            {{-- Logo mobile --}}
-            <div class="lg:hidden flex items-center gap-3 mb-10 rise">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/40">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {{-- Logo visible sur mobile uniquement --}}
+            <div class="lg:hidden flex items-center gap-3 mb-8">
+                <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
                     </svg>
                 </div>
-                <span class="text-lg font-extrabold tracking-tight">{{ config('app.name', 'PressManager') }}</span>
+                <span class="text-base font-bold text-slate-900">{{ config('app.name', 'PressManager') }}</span>
             </div>
 
-            {{-- Titre --}}
-            <div class="rise">
-                <div class="inline-flex items-center gap-2 text-[10px] font-bold text-amber-700 bg-amber-100/60 border border-amber-200 px-2.5 py-1 rounded-full tracking-wider uppercase mb-3">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                    </svg>
-                    Espace sécurisé
-                </div>
-                <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 leading-tight">Content de vous revoir</h1>
-                <p class="mt-2 text-sm text-slate-500">Connectez-vous pour accéder à votre espace pressing.</p>
+            <div class="mb-6">
+                <h1 class="text-xl font-bold tracking-tight text-slate-900">Connexion à votre compte</h1>
+                <p class="text-xs text-slate-500 mt-1">Saisissez vos identifiants pour accéder à l'application.</p>
             </div>
 
             {{-- Erreurs --}}
             @if ($errors->any())
-                <div role="alert" aria-live="polite"
-                     class="mt-6 p-4 rounded-xl bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-200 text-rose-700 text-sm flex items-start gap-3 shadow-sm fade-scale">
-                    <span class="shrink-0 w-8 h-8 rounded-lg bg-rose-100 flex items-center justify-center">
-                        <svg class="h-4 w-4 text-rose-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
-                        </svg>
-                    </span>
+                <div role="alert" class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-3">
+                    <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
                     <div class="flex-1">
-                        <p class="font-bold">Connexion impossible</p>
-                        <ul class="mt-1 space-y-0.5 text-rose-600 text-xs">
+                        <p class="font-bold">Identifiants incorrects</p>
+                        <ul class="mt-1 space-y-0.5 text-rose-700">
                             @foreach ($errors->all() as $error)
-                                <li>· {{ $error }}</li>
+                                <li>{{ $error }}</li>
                             @endforeach
                         </ul>
                     </div>
                 </div>
             @endif
 
-            {{-- Formulaire --}}
-            <form method="POST" action="{{ route('login.store') }}" id="login-form" class="mt-8 space-y-5 rise rise-2" novalidate>
+            <form method="POST" action="{{ route('login.store') }}" id="login-form" class="space-y-4" novalidate>
                 @csrf
 
                 {{-- Email --}}
-                <div class="{{ $errors->has('email') ? 'field-error' : '' }}">
-                    <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Adresse email</label>
-                    <div class="input-focus relative">
-                        <span class="left-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <div>
+                    <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Adresse email</label>
+                    <div class="relative">
+                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
                         </span>
                         <input type="email" id="email" name="email" value="{{ old('email') }}"
                                required autofocus autocomplete="username" inputmode="email"
-                               placeholder="vous@exemple.com"
-                               class="block w-full rounded-xl border bg-white pl-11 pr-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition-all duration-200
-                                      focus:outline-none focus:ring-4 focus:ring-amber-400/20 focus:border-amber-500
+                               placeholder="nom@pressing.ci"
+                               class="block w-full rounded-lg border bg-white pl-9 pr-3.5 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 shadow-2xs transition
+                                      focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600
                                       {{ $errors->has('email') ? 'border-rose-400' : 'border-slate-300' }}">
                     </div>
                 </div>
 
                 {{-- Mot de passe --}}
                 <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <label for="password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Mot de passe</label>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="password" class="block text-xs font-semibold text-slate-700">Mot de passe</label>
                         @if (Route::has('password.request'))
-                            <a href="{{ route('password.request') }}" class="text-xs font-semibold text-amber-600 hover:text-amber-700 hover:underline transition-colors">Mot de passe oublié ?</a>
+                            <a href="{{ route('password.request') }}" class="text-[11px] font-medium text-blue-600 hover:text-blue-700 hover:underline">Mot de passe oublié ?</a>
                         @endif
                     </div>
-                    <div class="input-focus relative">
-                        <span class="left-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <div class="relative">
+                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
                         </span>
                         <input type="password" id="password" name="password"
                                required autocomplete="current-password" placeholder="••••••••"
-                               class="block w-full rounded-xl border border-slate-300 bg-white pl-11 pr-12 py-3 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition-all duration-200
-                                      focus:outline-none focus:ring-4 focus:ring-amber-400/20 focus:border-amber-500">
-                        <button type="button" id="toggle-password" aria-label="Afficher le mot de passe" aria-pressed="false"
-                                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-amber-600 transition-colors focus:outline-none focus-visible:text-amber-600">
-                            <svg id="icon-eye" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                            <svg id="icon-eye-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.584 10.587a2 2 0 002.828 2.83M9.363 5.365A9.466 9.466 0 0112 5c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-1.563 3.029M6.228 6.228A9.97 9.97 0 002.458 12c1.274 4.057 5.064 7 9.542 7a9.5 9.5 0 004.043-.898"/></svg>
+                               class="block w-full rounded-lg border border-slate-300 bg-white pl-9 pr-10 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 shadow-2xs transition
+                                      focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600">
+                        <button type="button" id="toggle-password" aria-label="Afficher le mot de passe"
+                                class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 transition">
+                            <svg id="icon-eye" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                            <svg id="icon-eye-off" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/>
+                            </svg>
                         </button>
                     </div>
                 </div>
 
-                {{-- Remember --}}
-                <label for="remember" class="group inline-flex items-center gap-2.5 text-sm text-slate-600 cursor-pointer select-none">
-                    <input type="checkbox" id="remember" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}
-                           class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-2 focus:ring-amber-400/40 focus:ring-offset-0 transition">
-                    <span class="group-hover:text-slate-900 transition-colors">Rester connecté</span>
-                </label>
+                {{-- Remember me --}}
+                <div class="flex items-center">
+                    <label for="remember" class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                        <input type="checkbox" id="remember" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}
+                               class="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-600 transition">
+                        <span>Garder ma session active</span>
+                    </label>
+                </div>
 
-                {{-- Bouton --}}
+                {{-- Bouton de soumission --}}
                 <button type="submit" id="submit-btn"
-                        class="btn-shine group w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 px-4 py-3.5 text-sm font-bold text-white
-                               shadow-lg shadow-amber-500/30 hover:shadow-xl hover:shadow-amber-500/40 transition-all duration-200 active:scale-[0.98] hover:-translate-y-0.5
-                               focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-400/40 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0">
-                    <svg id="spinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-blue-600/30">
+                    <svg id="spinner" class="hidden w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
                         <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"/>
                         <path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" stroke-linecap="round" class="opacity-90"/>
                     </svg>
                     <span id="submit-label">Se connecter</span>
-                    <svg id="arrow" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
                 </button>
             </form>
 
-            {{-- Footer --}}
-            <div class="mt-10 rise rise-3">
-                <div class="flex items-center gap-3">
-                    <div class="flex-1 h-px bg-slate-200"></div>
-                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Accès sécurisé</span>
-                    <div class="flex-1 h-px bg-slate-200"></div>
-                </div>
-                <p class="mt-4 text-center text-xs text-slate-400 leading-relaxed">
-                    Accès réservé au personnel autorisé du pressing.<br>
-                    <span class="inline-flex items-center gap-1 mt-1.5 text-[11px]">
-                        <svg class="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                        </svg>
-                        Connexion chiffrée · SSL
-                    </span>
+            <div class="mt-8 pt-5 border-t border-slate-200/80 text-center">
+                <p class="text-[11px] text-slate-400">
+                    Système d'exploitation pressing &bull; Accès réservé aux employés autorisés
                 </p>
             </div>
+
         </div>
     </main>
+
 </div>
 
 <script>
-    // ─── Toggle visibilité mot de passe ───
-    const pwd    = document.getElementById('password');
-    const toggle = document.getElementById('toggle-password');
-    toggle.addEventListener('click', () => {
-        const visible = pwd.type === 'text';
-        pwd.type = visible ? 'password' : 'text';
-        toggle.setAttribute('aria-pressed', String(!visible));
-        toggle.setAttribute('aria-label', visible ? 'Afficher le mot de passe' : 'Masquer le mot de passe');
-        document.getElementById('icon-eye').classList.toggle('hidden', !visible);
-        document.getElementById('icon-eye-off').classList.toggle('hidden', visible);
-    });
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleBtn = document.getElementById('toggle-password');
+        const passInput = document.getElementById('password');
+        const iconEye = document.getElementById('icon-eye');
+        const iconEyeOff = document.getElementById('icon-eye-off');
 
-    // ─── État de chargement du bouton ───
-    document.getElementById('login-form').addEventListener('submit', () => {
-        const btn = document.getElementById('submit-btn');
-        btn.disabled = true;
-        document.getElementById('spinner').classList.remove('hidden');
-        document.getElementById('arrow').classList.add('hidden');
-        document.getElementById('submit-label').textContent = 'Connexion…';
-    });
+        if (toggleBtn && passInput) {
+            toggleBtn.addEventListener('click', () => {
+                const isPassword = passInput.type === 'password';
+                passInput.type = isPassword ? 'text' : 'password';
+                iconEye.classList.toggle('hidden', isPassword);
+                iconEyeOff.classList.toggle('hidden', !isPassword);
+            });
+        }
 
-    // ─── Retour arrière : recharger l'état du bouton ───
-    window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+        const form = document.getElementById('login-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const spinner = document.getElementById('spinner');
+        const submitLabel = document.getElementById('submit-label');
+
+        if (form && submitBtn) {
+            form.addEventListener('submit', () => {
+                submitBtn.disabled = true;
+                if (spinner) spinner.classList.remove('hidden');
+                if (submitLabel) submitLabel.textContent = 'Connexion en cours...';
+            });
+        }
+    });
 </script>
+
 </body>
 </html>

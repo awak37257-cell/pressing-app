@@ -53,17 +53,16 @@ class AchatService
                 'nom'         => 'Achats de produits',
             ]);
 
-            Depense::create([
+Depense::create([
                 'pressing_id'          => $user->pressing_id,
                 'categorie_depense_id' => $categorie->id,
                 'user_id'              => $user->id,
                 'achat_id'             => $achat->id,
-                'libelle'              => 'Achat fournisseur #' . $achat->id,
+                'libelle'              => 'Achat fournisseur', // <-- Modifié ici (sans le . $achat->id)
                 'montant'              => $total,
                 'mode_paiement'        => $data['mode_paiement'],
                 'date_depense'         => $data['date_achat'],
             ]);
-
             return $achat;
         });
     }

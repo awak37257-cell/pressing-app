@@ -33,6 +33,7 @@ class DepenseController extends Controller implements HasMiddleware
         }
 
         $depenses     = $query->paginate(15)->withQueryString();
+        // On affiche toutes les catégories dans l'index pour pouvoir filtrer si besoin
         $categories   = CategorieDepense::orderBy('nom')->get();
         $totalMois    = Depense::where('date_depense', '>=', now()->startOfMonth())->sum('montant');
         $parCategorie = Depense::where('date_depense', '>=', now()->startOfMonth())
@@ -46,29 +47,57 @@ class DepenseController extends Controller implements HasMiddleware
 
     public function create(): View
     {
-        return view('depenses.form', ['depense' => new Depense, 'categories' => CategorieDepense::orderBy('nom')->get()]);
+        // On exclut la catégorie d'achat de produits pour l'empêcher dans le formulaire de caisse
+        $categories = CategorieDepense::where('nom', '!=', 'Achats de produits')
+            ->orderBy('nom')
+            ->get();
+
+        return view('depenses.form', ['depense' => new Depense, 'categories' => $categories]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate($this->rules());
+        
+        // Double sécurité : Empêcher l'utilisateur de soumettre manuellement la catégorie interdite
+        $categorieInterdite = CategorieDepense::where('id', $data['categorie_depense_id'])
+            ->where('nom', 'Achats de produits')
+            ->exists();
+            
+        abort_if($categorieInterdite, 403, "Les achats de produits doivent être enregistrés via le module Achats Fournisseurs.");
+
         $data['user_id'] = $request->user()->id;
         Depense::create($data);
 
         return redirect()->route('depenses.index')->with('success', 'Dépense enregistrée.');
     }
-
+   
     public function edit(Depense $depense): View
     {
         $this->verifierModifiable($depense);
 
-        return view('depenses.form', ['depense' => $depense, 'categories' => CategorieDepense::orderBy('nom')->get()]);
+        // Pour l'édition, on exclut la catégorie interdite SAUF si la dépense actuelle l'utilise déjà (pour ne pas bloquer l'affichage)
+        $categories = CategorieDepense::where('nom', '!=', 'Achats de produits')
+            ->orWhere('id', $depense->categorie_depense_id)
+            ->orderBy('nom')
+            ->get();
+
+        return view('depenses.form', ['depense' => $depense, 'categories' => $categories]);
     }
 
     public function update(Request $request, Depense $depense): RedirectResponse
     {
         $this->verifierModifiable($depense);
-        $depense->update($request->validate($this->rules()));
+        
+        $data = $request->validate($this->rules());
+
+        $categorieInterdite = CategorieDepense::where('id', $data['categorie_depense_id'])
+            ->where('nom', 'Achats de produits')
+            ->exists();
+            
+        abort_if($categorieInterdite, 403, "Les achats de produits doivent être enregistrés via le module Achats Fournisseurs.");
+
+        $depense->update($data);
 
         return redirect()->route('depenses.index')->with('success', 'Dépense modifiée.');
     }
